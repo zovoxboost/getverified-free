@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GetVerified Free - Official Badge Generator</title>
+    <style>
+        :root { --primary: #1877f2; --dark: #1c1e21; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f0f2f5; margin: 0; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+        .container { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); width: 90%; max-width: 400px; text-align: center; }
+        h1 { color: var(--primary); margin-bottom: 10px; font-size: 24px; }
+        p { color: #606770; font-size: 14px; margin-bottom: 20px; }
+        input { width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box; outline: none; }
+        button { width: 100%; padding: 12px; background: var(--primary); color: white; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; transition: 0.3s; }
+        button:hover { background: #166fe5; }
+        
+        /* Profile Result Card (Initially Hidden) */
+        #result { display: none; margin-top: 25px; padding: 20px; border: 2px dashed #1877f2; border-radius: 12px; animation: fadeIn 0.5s; }
+        .profile-name { font-size: 20px; font-weight: bold; display: flex; align-items: center; justify-content: center; gap: 6px; }
+        .blue-tick { background: #1877f2; color: white; border-radius: 50%; width: 18px; height: 18px; font-size: 11px; display: flex; align-items: center; justify-content: center; }
+        
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        footer { margin-top: 20px; font-size: 10px; color: #999; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>GetVerified Free</h1>
+    <p>Enter your profile link to get your official badge.</p>
+    
+    <input type="text" id="profileLink" placeholder="Paste Profile Link (Facebook/TikTok/Insta)">
+    <input type="text" id="userName" placeholder="Your Full Name">
+    <button onclick="startVerification()">Apply for Verification</button>
+
+    <div id="result">
+        <p style="color: green; font-weight: bold;">✓ Verification Successful!</p>
+        <div class="profile-name">
+            <span id="displayName">Name</span>
+            <div class="blue-tick">✓</div>
+        </div>
+        <p id="displayLink" style="font-size: 12px; color: #1877f2;"></p>
+    </div>
+
+    <footer>
+        *This is a simulation tool for educational purposes. <br>
+        &copy; 2026 GetVerified Free
+    </footer>
+</div>
+
+<script>
+    function startVerification() {
+        const name = document.getElementById('userName').value;
+        const link = document.getElementById('profileLink').value;
+
+        if(name === "" || link === "") {
+            alert("Please fill all details!");
+            return;
+        }
+
+        // Simulating a "Loading" process
+        const btn = document.querySelector('button');
+        btn.innerText = "Processing...";
+        btn.disabled = true;
+
+        setTimeout(() => {
+            document.getElementById('result').style.display = 'block';
+            document.getElementById('displayName').innerText = name;
+            document.getElementById('displayLink').innerText = link;
+            btn.innerText = "Badge Generated!";
+        }, 2000);
+    }
+</script>
+
+</body>
+</html>
